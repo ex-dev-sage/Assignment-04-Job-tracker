@@ -1,152 +1,221 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Job Application Tracker</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://cdn.jsdelivr.net/npm/daisyui@4.7.2/dist/full.min.css" rel="stylesheet" />
-    <link rel="stylesheet" href="j.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Aguafina+Script&family=Manrope:wght@200..800&family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="bg-[#F8F9FA] min-h-screen py-10 px-4">
-
+<body class="bg-gray-100 min-h-screen p-8">
     <div class="max-w-5xl mx-auto">
-        <h1 class="text-4xl font-bold text-[#1E293B] mb-8">Job Application Tracker</h1>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
-            <div class="bg-white p-6 rounded-xl border border-gray-100 shadow-sm">
-                <p class="text-sm font-semibold text-gray-400 mb-1">Total</p>
-                <h2 id="total-dash" class="text-4xl font-black text-[#1E293B]">0</h2>
+        <h1 class="text-3xl font-bold mb-8">
+            Job Application Tracker
+        </h1>
+        <div class="grid grid-cols-3 gap-6 mb-10">
+            <div class="bg-white p-6 rounded shadow">
+                <p class="text-gray-400">
+                    Total
+                </p>
+                <h2 id="total-dash" class="text-3xl font-bold">
+                    0
+                </h2>
             </div>
-            <div class="bg-white p-6 rounded-xl border border-gray-100 shadow-sm">
-                <p class="text-sm font-semibold text-gray-400 mb-1">Interview</p>
-                <h2 id="interview-dash" class="text-4xl font-black text-[#10B981]">0</h2>
+            <div class="bg-white p-6 rounded shadow">
+                <p class="text-gray-400">
+                    Interview
+                </p>
+                <h2 id="interview-dash"
+                    class="text-3xl font-bold text-green-500">
+                    0
+                </h2>
             </div>
-            <div class="bg-white p-6 rounded-xl border border-gray-100 shadow-sm">
-                <p class="text-sm font-semibold text-gray-400 mb-1">Rejected</p>
-                <h2 id="rejected-dash" class="text-4xl font-black text-[#EF4444]">0</h2>
+            <div class="bg-white p-6 rounded shadow">
+                <p class="text-gray-400">
+                    Rejected
+                </p>
+                <h2 id="rejected-dash"
+                    class="text-3xl font-bold text-red-500">
+                    0
+                </h2>
             </div>
         </div>
-
-        <div class="flex justify-between items-center mb-6">
-            <h2 class="text-2xl font-bold text-[#1E293B]">Available Jobs</h2>
-            <p class="text-gray-400 font-medium"><span id="section-count">0</span> jobs</p>
+        <div class="flex gap-3 mb-8">
+            <button
+                onclick="changeTab('all')"
+                id="tab-all"
+                class="px-4 py-2 bg-blue-500 text-white rounded">
+                All
+            </button>
+            <button
+                onclick="changeTab('interview')"
+                id="tab-interview"
+                class="px-4 py-2 bg-gray-200 rounded">
+                Interview
+            </button>
+            <button
+                onclick="changeTab('rejected')"
+                id="tab-rejected"
+                class="px-4 py-2 bg-gray-200 rounded">
+                Rejected
+            </button>
         </div>
-
-        <div class="flex gap-2 mb-8 bg-gray-200/50 p-1 w-fit rounded-lg">
-            <button onclick="changeTab('all')" id="tab-all" class="px-6 py-2 rounded-md font-bold transition-all bg-[#2563EB] text-white">All</button>
-            <button onclick="changeTab('interview')" id="tab-interview" class="px-6 py-2 rounded-md font-bold transition-all text-gray-500 hover:bg-white">Interview</button>
-            <button onclick="changeTab('rejected')" id="tab-rejected" class="px-6 py-2 rounded-md font-bold transition-all text-gray-500 hover:bg-white">Rejected</button>
+        <div
+            id="jobs-container"
+            class="space-y-6">
         </div>
-
-        <div id="jobs-container" class="space-y-6">
-            </div>
     </div>
 
-    <script>
-        let jobs = [
-    { id: 1, company: "Mobile First Corp", role: "React Native Developer", loc: "Remote", type: "Full-time", salary: "$130,000 - $175,000", desc: "Build cross-platform mobile applications using React Native. Work on products used by millions of users worldwide.", status: "all" },
-    { id: 2, company: "WebFlow Agency", role: "Web Designer & Developer", loc: "Los Angeles, CA", type: "Part-time", salary: "$80,000 - $120,000", desc: "Create stunning web experiences for high-profile clients. Must have portfolio and experience with modern web design trends.", status: "all" },
-    { id: 3, company: "DataViz Solutions", role: "Data Visualization Specialist", loc: "Boston, MA", type: "Full-time", salary: "$125,000 - $165,000", desc: "Translate complex datasets into intuitive and interactive visual stories for executive stakeholders.", status: "all" },
-    { id: 4, company: "CyberGuard", role: "Security Analyst", loc: "Remote", type: "Full-time", salary: "$140,000 - $190,000", desc: "Proactively monitor and defend enterprise infrastructure against evolving cybersecurity threats.", status: "all" },
-    { id: 5, company: "GreenTech", role: "Frontend Engineer", loc: "Austin, TX", type: "Hybrid", salary: "$110,000 - $150,000", desc: "Develop sustainable technology solutions with a focus on high-performance user interfaces.", status: "all" },
-    { id: 6, company: "FinLeap", role: "Senior Developer", loc: "New York, NY", type: "Full-time", salary: "$160,000 - $210,000", desc: "Leading a squad of developers to build the next generation of digital banking infrastructure.", status: "all" },
-    { id: 7, company: "EduNext", role: "Content Specialist", loc: "Chicago, IL", type: "Contract", salary: "$70,000 - $95,000", desc: "Curating educational resources for global audiences using modern CMS platforms.", status: "all" },
-    { id: 8, company: "HealthTrack", role: "QA Engineer", loc: "Remote", type: "Full-time", salary: "$100,000 - $130,000", desc: "Ensuring high-quality delivery of healthcare monitoring software through rigorous automated testing.", status: "all" }
-];
+<script>
+    let jobs = [
+        {
+            id: 1,
+            company: "Mobile First Corp",
+            role: "React Native Developer",
+            loc: "Remote",
+            type: "Full-time",
+            salary: "$130k - $170k",
+            desc: "Build mobile apps using React Native.",
+            status: "all"
+        },
 
-let activeTab = 'all';
+        {
+            id: 2,
+            company: "WebFlow Agency",
+            role: "Web Designer",
+            loc: "Los Angeles",
+            type: "Part-time",
+            salary: "$80k - $120k",
+            desc: "Create modern websites for clients.",
+            status: "all"
+        },
 
-function render() {
-    const container = document.getElementById('jobs-container');
-    const filtered = jobs.filter(j => activeTab === 'all' ? true : j.status === activeTab);
-    
-    // Update Dashboard Counts
-    document.getElementById('total-dash').innerText = jobs.length;
-    document.getElementById('interview-dash').innerText = jobs.filter(j => j.status === 'interview').length;
-    document.getElementById('rejected-dash').innerText = jobs.filter(j => j.status === 'rejected').length;
-    document.getElementById('section-count').innerText = filtered.length;
+        {
+            id: 3,
+            company: "DataViz Solutions",
+            role: "Data Visualization Specialist",
+            loc: "Boston",
+            type: "Full-time",
+            salary: "$120k - $160k",
+            desc: "Turn complex data into visual dashboards.",
+            status: "all"
+        },
 
-    container.innerHTML = '';
+        {
+            id: 4,
+            company: "CyberGuard",
+            role: "Security Analyst",
+            loc: "Remote",
+            type: "Full-time",
+            salary: "$140k - $190k",
+            desc: "Monitor systems and protect against threats.",
+            status: "all"
+        }
+    ];
 
-    // Empty State Check
-    if (filtered.length === 0) {
-        container.innerHTML = `
-            <div class="flex flex-col items-center justify-center py-20 bg-white rounded-xl border border-gray-100">
-                <img src="jobs.png" class="w-20 mb-4 opacity-50" alt="No jobs">
-                <h3 class="text-xl font-bold text-gray-700">No Jobs Available</h3>
-                <p class="text-gray-400">Current status: ${activeTab.toUpperCase()}</p>
-            </div>`;
-        return;
+    let activeTab = "all";
+
+    function render() {
+        const container =
+            document.getElementById("jobs-container");
+        const filtered =
+            jobs.filter(function (job) {
+                if (activeTab === "all") {
+                    return true;
+                }
+                return job.status === activeTab;
+            });
+
+        document.getElementById("total-dash").innerText =
+            jobs.length;
+        document.getElementById("interview-dash").innerText =
+            jobs.filter(j => j.status === "interview").length;
+        document.getElementById("rejected-dash").innerText =
+            jobs.filter(j => j.status === "rejected").length;
+        container.innerHTML = "";
+        if (filtered.length === 0) {
+            container.innerHTML = `
+                <div class="bg-white p-8 rounded text-center">
+                    <h3 class="text-xl font-bold">
+                        No Jobs Found
+                    </h3>
+                </div>
+            `;
+            return;
+        }
+        filtered.forEach(function (job) {
+            const card =
+                document.createElement("div");
+            card.className =
+                "bg-white p-6 rounded shadow";
+            card.innerHTML = `
+                <h3 class="text-xl font-bold">
+                    ${job.company}
+                </h3>
+                <p class="text-blue-500 font-semibold">
+                    ${job.role}
+                </p>
+                <p class="text-gray-500 text-sm">
+                    ${job.loc} • ${job.type} • ${job.salary}
+                </p>
+                <p class="mt-3 text-gray-600">
+                    ${job.desc}
+                </p>
+                <div class="flex gap-3 mt-4">
+                    <button
+                        onclick="updateStatus(${job.id}, 'interview')"
+                        class="border px-4 py-1 rounded">
+                        Interview
+                    </button>
+                    <button
+                        onclick="updateStatus(${job.id}, 'rejected')"
+                        class="border px-4 py-1 rounded">
+                        Rejected
+                    </button>
+                    <button
+                        onclick="deleteJob(${job.id})"
+                        class="border px-4 py-1 rounded text-red-500">
+                        Delete
+                    </button>
+                </div>
+            `;
+            container.appendChild(card);
+        });
+    }
+    function updateStatus(id, status) {
+        const job =
+            jobs.find(j => j.id === id);
+        if (job.status === status) {
+            job.status = "all";
+        } else {
+            job.status = status;
+        }
+        render();
     }
 
-    filtered.forEach(job => {
-        const card = document.createElement('div');
-        card.className = "bg-white p-8 rounded-xl border border-gray-100 shadow-sm relative group transition-all hover:shadow-md";
-        card.innerHTML = `
-            <button onclick="deleteJob(${job.id})" class="absolute top-6 right-8 p-2 rounded-lg bg-gray-50 text-gray-300 hover:text-red-500 hover:bg-red-50 transition">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
-                    <path fill-rule="evenodd" d="M9 2a1 1 0 00-.894.553L7.382 4H4a1 1 0 000 2v10a2 2 0 002 2h8a2 2 0 002-2V6a1 1 0 100-2h-3.382l-.724-1.447A1 1 0 0011 2H9zM7 8a1 1 0 012 0v6a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v6a1 1 0 102 0V8a1 1 0 00-1-1z" clip-rule="evenodd" />
-                </svg>
-            </button>
-            <h3 class="text-xl font-bold text-gray-900 mb-1">${job.company}</h3>
-            <p class="text-[#2563EB] font-semibold mb-3">${job.role}</p>
-            <div class="flex flex-wrap gap-4 text-sm text-gray-400 mb-4 font-medium uppercase tracking-wider">
-                <span>${job.loc}</span> • <span>${job.type}</span> • <span>${job.salary}</span>
-            </div>
-            <div class="mb-4">
-                <span class="px-3 py-1 text-[10px] font-black rounded bg-blue-50 text-blue-600 border border-blue-100 uppercase tracking-tighter">
-                    ${job.status === 'all' ? 'NOT APPLIED' : job.status}
-                </span>
-            </div>
-            <p class="text-gray-500 text-sm mb-6 leading-relaxed max-w-2xl">${job.desc}</p>
-            <div class="flex gap-4">
-                <button onclick="updateStatus(${job.id}, 'interview')" class="px-6 py-2 rounded-lg border-2 font-black text-xs tracking-widest transition-all
-                    ${job.status === 'interview' ? 'bg-[#10B981] border-[#10B981] text-white' : 'border-[#10B981] text-[#10B981] hover:bg-[#F0FDF4]'}">
-                    INTERVIEW
-                </button>
-                <button onclick="updateStatus(${job.id}, 'rejected')" class="px-6 py-2 rounded-lg border-2 font-black text-xs tracking-widest transition-all
-                    ${job.status === 'rejected' ? 'bg-[#EF4444] border-[#EF4444] text-white' : 'border-[#EF4444] text-[#EF4444] hover:bg-[#FEF2F2]'}">
-                    REJECTED
-                </button>
-            </div>
-        `;
-        container.appendChild(card);
-    });
-}
+    function changeTab(tab) {
+        activeTab = tab;
 
-function updateStatus(id, newStatus) {
-    const job = jobs.find(j => j.id === id);
-    // Enable toggle between Interview and Rejected
-    job.status = (job.status === newStatus) ? 'all' : newStatus;
+        ["all", "interview", "rejected"].forEach(function (t) {
+            const btn =
+                document.getElementById(`tab-${t}`);
+
+            if (t === tab) {
+                btn.className =
+                    "px-4 py-2 bg-blue-500 text-white rounded";
+            } else {
+                btn.className =
+                    "px-4 py-2 bg-gray-200 rounded";
+            }
+        });
+        render();
+    }
+    function deleteJob(id) {
+        jobs =
+            jobs.filter(job => job.id !== id);
+        render();
+    }
     render();
-}
-
-function changeTab(tab) {
-    activeTab = tab;
-    // Update Tab UI styles
-    ['all', 'interview', 'rejected'].forEach(t => {
-        const btn = document.getElementById(`tab-${t}`);
-        if (t === tab) {
-            btn.className = "px-6 py-2 rounded-md font-bold transition-all bg-[#2563EB] text-white";
-        } else {
-            btn.className = "px-6 py-2 rounded-md font-bold transition-all text-gray-500 hover:bg-white";
-        }
-    });
-    render();
-}
-
-function deleteJob(id) {
-    jobs = jobs.filter(j => j.id !== id);
-    render();
-}
-
-render();
-    </script>
-    <script src="app.js"></script>
+</script>
 </body>
 </html>
